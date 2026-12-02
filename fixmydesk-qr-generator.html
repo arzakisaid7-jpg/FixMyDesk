@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FixMyDesk - Generator QR Properti</title>
+  <title>FixMyDesk - Generator QR Perabot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -456,14 +456,14 @@
 
   <main>
     <div class="kartu form-kartu">
-      <h2><i class="bi bi-plus-circle"></i> Tambah Properti & Buat QR</h2>
+      <h2><i class="bi bi-plus-circle"></i> Tambah Perabot & Buat QR</h2>
       <div class="form">
         <div>
-          <label for="kode">Kode / ID Properti *</label>
+          <label for="kode">Kode / ID Perabot *</label>
           <input type="text" id="kode" placeholder="contoh: A103, 244-B2K2" autocomplete="off">
         </div>
         <div>
-          <label for="jenis">Jenis Properti *</label>
+          <label for="jenis">Jenis Perabot *</label>
           <select id="jenis">
             <option value="Meja">Meja</option>
             <option value="Kursi">Kursi</option>
@@ -484,7 +484,7 @@
         </div>
       </div>
       <div class="galat" id="galat"></div>
-      <button class="utama" onclick="tambahProperti()"><i class="bi bi-qr-code"></i> Buat Kode QR</button>
+      <button class="utama" onclick="tambahPerabot()"><i class="bi bi-qr-code"></i> Buat Kode QR</button>
     </div>
 
     <div class="kartu">
@@ -517,7 +517,7 @@
     }
 
     // ====== TAMBAH & HAPUS ======
-    function tambahProperti() {
+    function tambahPerabot() {
       const galat = document.getElementById("galat");
       const id = document.getElementById("kode").value.trim().toUpperCase();
       const jenis = document.getElementById("jenis").value;
@@ -531,7 +531,7 @@
       }
       for (let item of data) {
         if (item.id === id) {
-          galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Kode properti <b>${id}</b> sudah dipakai. Gunakan kode lain.`;
+          galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Kode perabot <b>${id}</b> sudah dipakai. Gunakan kode lain.`;
           return;
         }
       }
@@ -551,13 +551,13 @@
       });
     }
 
-    function hapusProperti(id) {
-      if (!confirm("Hapus properti #" + id + "?\n\nLabel QR yang sudah ditempel tidak akan bisa digunakan lagi.")) return;
+    function hapusPerabot(id) {
+      if (!confirm("Hapus perabot #" + id + "?\n\nLabel QR yang sudah ditempel tidak akan bisa digunakan lagi.")) return;
       hapusMeja(id);
     }
 
     function kembalikanAwal() {
-      if (!confirm("Kembalikan ke 4 data awal? Properti tambahan Anda akan terhapus.")) return;
+      if (!confirm("Kembalikan ke 4 data awal? Perabot tambahan Anda akan terhapus.")) return;
       resetMeja();
     }
 
@@ -579,12 +579,12 @@
           <div class="ajakan"><i class="bi bi-camera"></i> Scan untuk lapor</div>
           <div class="tombol">
             <button type="button" class="sekunder" onclick="unduhPng(${i}, '${item.id}')"><i class="bi bi-download"></i> Unduh</button>
-            <button type="button" class="bahaya" onclick="hapusProperti('${item.id}')"><i class="bi bi-trash3"></i> Hapus</button>
+            <button type="button" class="bahaya" onclick="hapusPerabot('${item.id}')"><i class="bi bi-trash3"></i> Hapus</button>
           </div>
         `;
         wadah.appendChild(kartu);
 
-        // Isi QR berupa kode properti saja (contoh: "A101")
+        // Isi QR berupa kode perabot saja (contoh: "A101")
         new QRCode(document.getElementById("qr" + i), {
           text: item.id,
           width: 160,

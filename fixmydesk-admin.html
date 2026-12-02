@@ -461,7 +461,7 @@
       border-color: var(--teal);
     }
 
-    /* ===== CRUD PROPERTI ===== */
+    /* ===== CRUD PERABOT ===== */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -814,7 +814,7 @@
     <h1><i class="bi bi-shield-check"></i> FixMyDesk · Admin</h1>
     <div class="header-kanan">
       <a href="fixmydesk-qr-generator.html" target="_blank" class="tombol-header keluar"
-        title="Buka generator QR properti"><i class="bi bi-qr-code-scan"></i> <span>QR Generator</span></a>
+        title="Buka generator QR perabot"><i class="bi bi-qr-code-scan"></i> <span>QR Generator</span></a>
       <a href="fixmydesk-mahasiswa.html" target="_blank" class="tombol-header keluar" title="Buka tampilan mahasiswa"><i
           class="bi bi-person-circle"></i> <span>Web Mahasiswa</span></a>
       <button type="button" class="tombol-header keluar hidden" id="tombolKeluar" onclick="logout()"
@@ -845,8 +845,8 @@
     <nav class="nav-admin hidden" id="navAdmin">
       <button class="tab-btn aktif" id="tabBtnLaporan" onclick="gantiTab('laporan')"><i
           class="bi bi-clipboard2-check"></i> Antrean Laporan</button>
-      <button class="tab-btn" id="tabBtnProperti" onclick="gantiTab('properti')"><i class="bi bi-inboxes"></i> Kelola
-        Properti</button>
+      <button class="tab-btn" id="tabBtnPerabot" onclick="gantiTab('perabot')"><i class="bi bi-inboxes"></i> Kelola
+        Perabot</button>
     </nav>
 
     <!-- TAB 1: ANTREAN LAPORAN -->
@@ -887,21 +887,21 @@
       </div>
     </div>
 
-    <!-- KELOLA PROPERTI (CRUD) -->
-    <div id="layarProperti" class="hidden">
-      <!-- Ringkasan Properti -->
-      <div class="ringkas" id="ringkasProperti"></div>
+    <!-- KELOLA PERABOT (CRUD) -->
+    <div id="layarPerabot" class="hidden">
+      <!-- Ringkasan Perabot -->
+      <div class="ringkas" id="ringkasPerabot"></div>
 
-      <!-- Form Tambah / Edit Properti -->
-      <div class="kartu" id="kartuFormProperti">
-        <h2 id="judulFormProperti"><i class="bi bi-plus-circle"></i> Tambah Properti Baru</h2>
+      <!-- Form Tambah / Edit Perabot -->
+      <div class="kartu" id="kartuFormPerabot">
+        <h2 id="judulFormPerabot"><i class="bi bi-plus-circle"></i> Tambah Perabot Baru</h2>
         <div class="form-grid">
           <div>
-            <label for="propId">ID / Kode Properti *</label>
+            <label for="propId">ID / Kode Perabot *</label>
             <input type="text" id="propId" placeholder="contoh: 244-B2K2, A101" autocomplete="off">
           </div>
           <div>
-            <label for="propJenis">Jenis Properti *</label>
+            <label for="propJenis">Jenis Perabot *</label>
             <input type="text" id="propJenis" list="opsiJenis" placeholder="contoh: Kursi atau Meja" autocomplete="off">
             <datalist id="opsiJenis">
               <option value="Kursi"></option>
@@ -927,24 +927,24 @@
 
         <div class="tombol-grup-form">
           <button type="button" class="utama" id="btnSimpanProp" style="margin-top:0; width:auto;"
-            onclick="simpanProperti()">
-            <i class="bi bi-plus-lg"></i> Tambah Properti
+            onclick="simpanPerabot()">
+            <i class="bi bi-plus-lg"></i> Tambah Perabot
           </button>
           <button type="button" class="sekunder hidden" id="btnBatalProp" style="margin-top:0; width:auto;"
-            onclick="batalEditProperti()">
+            onclick="batalEditPerabot()">
             <i class="bi bi-x-circle"></i> Batal
           </button>
         </div>
       </div>
 
-      <!-- Tabel Daftar Properti -->
+      <!-- Tabel Daftar Perabot -->
       <div class="kartu">
         <div class="atas">
-          <h2 style="margin:0"><i class="bi bi-grid-3x3-gap"></i> Daftar Properti (<span
-              id="totalPropertiTabel">0</span>)</h2>
+          <h2 style="margin:0"><i class="bi bi-grid-3x3-gap"></i> Daftar Perabot (<span
+              id="totalPerabotTabel">0</span>)</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="filterJenisProp" onchange="tampilTabelProperti()">
-              <option value="semua">Semua Jenis Properti</option>
+            <select id="filterJenisProp" onchange="tampilTabelPerabot()">
+              <option value="semua">Semua Jenis Perabot</option>
               <option value="meja">Meja</option>
               <option value="proyektor">Proyektor</option>
               <option value="papan">Papan Tulis</option>
@@ -953,7 +953,7 @@
               <option value="lainnya">Lainnya</option>
             </select>
             <div style="position:relative;">
-              <input type="text" id="cariProp" placeholder="Cari ID, gedung, ruang..." oninput="tampilTabelProperti()">
+              <input type="text" id="cariProp" placeholder="Cari ID, gedung, ruang..." oninput="tampilTabelPerabot()">
             </div>
           </div>
         </div>
@@ -962,7 +962,7 @@
             <thead>
               <tr>
                 <th style="width: 40px;">No</th>
-                <th>ID Properti</th>
+                <th>ID Perabot</th>
                 <th>Jenis</th>
                 <th>Gedung</th>
                 <th>Ruangan</th>
@@ -970,7 +970,7 @@
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody id="isiTabelProperti"></tbody>
+            <tbody id="isiTabelPerabot"></tbody>
           </table>
         </div>
       </div>
@@ -991,10 +991,10 @@
     </div>
   </div>
 
-  <!-- MODAL PREVIEW QR CODE PROPERTI -->
+  <!-- MODAL PREVIEW QR CODE PERABOT -->
   <div class="tirai hidden" id="tiraiQr" onclick="tutupModalQr()">
     <div class="modal-kotak" onclick="event.stopPropagation()">
-      <h3 style="margin:0 0 4px;" id="judulModalQr"><i class="bi bi-qr-code-scan"></i> Kode QR Properti</h3>
+      <h3 style="margin:0 0 4px;" id="judulModalQr"><i class="bi bi-qr-code-scan"></i> Kode QR Perabot</h3>
       <div class="kecil" id="subjudulModalQr"></div>
       <div class="wadah-qr" id="wadahQrModal"></div>
       <div style="display:flex; gap:8px; justify-content:center; margin-top:16px;">
@@ -1081,7 +1081,7 @@
         gantiTab(tabAktif);
       } else {
         document.getElementById("layarAntrean").classList.add("hidden");
-        document.getElementById("layarProperti").classList.add("hidden");
+        document.getElementById("layarPerabot").classList.add("hidden");
       }
     }
 
@@ -1089,9 +1089,9 @@
     function gantiTab(tab) {
       tabAktif = tab;
       const btnLap = document.getElementById("tabBtnLaporan");
-      const btnProp = document.getElementById("tabBtnProperti");
+      const btnProp = document.getElementById("tabBtnPerabot");
       const layarLap = document.getElementById("layarAntrean");
-      const layarProp = document.getElementById("layarProperti");
+      const layarProp = document.getElementById("layarPerabot");
 
       if (tab === "laporan") {
         btnLap.classList.add("aktif");
@@ -1104,7 +1104,7 @@
         btnProp.classList.add("aktif");
         layarLap.classList.add("hidden");
         layarProp.classList.remove("hidden");
-        tampilTabelProperti();
+        tampilTabelPerabot();
       }
     }
 
@@ -1272,7 +1272,7 @@
       document.getElementById("tiraiFoto").classList.add("hidden");
     }
 
-    // ====== CRUD PROPERTI ======
+    // ====== CRUD PERABOT ======
     function dapatkanBadgeJenis(jenis) {
       const j = (jenis || "").toLowerCase();
       if (j.includes("kursi"))
@@ -1290,12 +1290,12 @@
       return `<span class="badge-jenis badge-lain"><i class="bi bi-box-seam"></i> ${jenis || "Lainnya"}</span>`;
     }
 
-    function tampilTabelProperti() {
+    function tampilTabelPerabot() {
       const data = bacaMeja();
       const filterJenis = document.getElementById("filterJenisProp").value.toLowerCase();
       const cari = document.getElementById("cariProp").value.trim().toLowerCase();
 
-      // Ringkasan properti
+      // Ringkasan perabot
       const totalKursi = data.filter(m => (m.jenis || "").toLowerCase().includes("kursi")).length;
       const totalMeja = data.filter(m => (m.jenis || "").toLowerCase().includes("meja")).length;
       const totalProyektor = data.filter(m => (m.jenis || "").toLowerCase().includes("proyektor")).length;
@@ -1303,8 +1303,8 @@
       const totalAc = data.filter(m => (m.jenis || "").toLowerCase().includes("ac")).length;
       const totalLain = data.length - totalKursi - totalMeja - totalProyektor - totalPapan - totalAc;
 
-      document.getElementById("ringkasProperti").innerHTML = `
-        <div class="angka"><b>${data.length}</b><span>Total Properti</span></div>
+      document.getElementById("ringkasPerabot").innerHTML = `
+        <div class="angka"><b>${data.length}</b><span>Total Perabot</span></div>
         <div class="angka"><b>${totalMeja}</b><span>Meja</span></div>
         <div class="angka"><b>${totalProyektor}</b><span>Proyektor</span></div>
         <div class="angka"><b>${totalPapan}</b><span>Papan Tulis</span></div>
@@ -1332,7 +1332,7 @@
 
       // Urutkan berdasarkan ID
       hasilFilter.sort((a, b) => a.id.localeCompare(b.id));
-      document.getElementById("totalPropertiTabel").textContent = hasilFilter.length;
+      document.getElementById("totalPerabotTabel").textContent = hasilFilter.length;
 
       let baris = "";
       hasilFilter.forEach((item, index) => {
@@ -1350,10 +1350,10 @@
             </td>
             <td>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="tombol-aksi tombol-edit" onclick="mulaiEditProperti('${item.id}')">
+                <button type="button" class="tombol-aksi tombol-edit" onclick="mulaiEditPerabot('${item.id}')">
                   <i class="bi bi-pencil-square"></i> Edit
                 </button>
-                <button type="button" class="tombol-aksi tombol-hapus" onclick="hapusPropertiAksi('${item.id}')">
+                <button type="button" class="tombol-aksi tombol-hapus" onclick="hapusPerabotAksi('${item.id}')">
                   <i class="bi bi-trash3-fill"></i> Hapus
                 </button>
               </div>
@@ -1362,11 +1362,11 @@
         `;
       });
 
-      document.getElementById("isiTabelProperti").innerHTML = baris ||
-        `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--abu);"><i class="bi bi-inbox" style="font-size:28px;display:block;margin-bottom:8px;opacity:0.4;"></i>Tidak ada data properti yang cocok.</td></tr>`;
+      document.getElementById("isiTabelPerabot").innerHTML = baris ||
+        `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--abu);"><i class="bi bi-inbox" style="font-size:28px;display:block;margin-bottom:8px;opacity:0.4;"></i>Tidak ada data perabot yang cocok.</td></tr>`;
     }
 
-    async function simpanProperti() {
+    async function simpanPerabot() {
       const idInput = document.getElementById("propId");
       const jenisInput = document.getElementById("propJenis");
       const gedungInput = document.getElementById("propGedung");
@@ -1384,7 +1384,7 @@
       const ruang = ruangInput.value.trim();
 
       if (!id || !gedung || !ruang) {
-        galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> ID properti, gedung, dan ruangan wajib diisi.`;
+        galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> ID perabot, gedung, dan ruangan wajib diisi.`;
         return;
       }
 
@@ -1393,7 +1393,7 @@
         const sudahAda = data.some(m => m.id === id);
         if (sudahAda) {
           galat.innerHTML =
-            `<i class="bi bi-exclamation-triangle"></i> ID Properti "${id}" sudah terdaftar. Gunakan ID yang unik.`;
+            `<i class="bi bi-exclamation-triangle"></i> ID Perabot "${id}" sudah terdaftar. Gunakan ID yang unik.`;
           return;
         }
       }
@@ -1411,71 +1411,71 @@
         await simpanPropertiDb(dataBaru, idSedangDiedit);
 
         sukses.innerHTML = idSedangDiedit ?
-          `<i class="bi bi-check-circle-fill"></i> Properti "${id}" berhasil diperbarui!` :
-          `<i class="bi bi-check-circle-fill"></i> Properti "${id}" berhasil ditambahkan!`;
+          `<i class="bi bi-check-circle-fill"></i> Perabot "${id}" berhasil diperbarui!` :
+          `<i class="bi bi-check-circle-fill"></i> Perabot "${id}" berhasil ditambahkan!`;
         sukses.classList.remove("hidden");
 
-        batalEditProperti();
-        tampilTabelProperti();
+        batalEditPerabot();
+        tampilTabelPerabot();
       } catch (err) {
-        galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Gagal menyimpan properti: ` + err.message;
+        galat.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Gagal menyimpan perabot: ` + err.message;
       } finally {
         btn.disabled = false;
-        btn.innerHTML = idSedangDiedit ? `<i class="bi bi-check2-circle"></i> Perbarui Properti` :
-          `<i class="bi bi-plus-lg"></i> Tambah Properti`;
+        btn.innerHTML = idSedangDiedit ? `<i class="bi bi-check2-circle"></i> Perbarui Perabot` :
+          `<i class="bi bi-plus-lg"></i> Tambah Perabot`;
       }
     }
 
-    function mulaiEditProperti(id) {
+    function mulaiEditPerabot(id) {
       const prop = bacaMeja().find(m => m.id === id);
       if (!prop) return;
 
       idSedangDiedit = id;
-      document.getElementById("judulFormProperti").innerHTML =
-        `<i class="bi bi-pencil-square"></i> Edit Properti #${prop.id}`;
+      document.getElementById("judulFormPerabot").innerHTML =
+        `<i class="bi bi-pencil-square"></i> Edit Perabot #${prop.id}`;
       document.getElementById("propId").value = prop.id;
       document.getElementById("propJenis").value = prop.jenis || "";
       document.getElementById("propGedung").value = prop.gedung || "";
       document.getElementById("propRuang").value = prop.ruang || "";
 
-      document.getElementById("btnSimpanProp").innerHTML = `<i class="bi bi-check2-circle"></i> Perbarui Properti`;
+      document.getElementById("btnSimpanProp").innerHTML = `<i class="bi bi-check2-circle"></i> Perbarui Perabot`;
       document.getElementById("btnBatalProp").classList.remove("hidden");
       document.getElementById("galatProp").textContent = "";
       document.getElementById("suksesProp").classList.add("hidden");
 
-      document.getElementById("kartuFormProperti").scrollIntoView({
+      document.getElementById("kartuFormPerabot").scrollIntoView({
         behavior: "smooth"
       });
     }
 
-    function batalEditProperti() {
+    function batalEditPerabot() {
       idSedangDiedit = null;
-      document.getElementById("judulFormProperti").innerHTML = `<i class="bi bi-plus-circle"></i> Tambah Properti Baru`;
+      document.getElementById("judulFormPerabot").innerHTML = `<i class="bi bi-plus-circle"></i> Tambah Perabot Baru`;
       document.getElementById("propId").value = "";
       document.getElementById("propJenis").value = "";
       document.getElementById("propGedung").value = "";
       document.getElementById("propRuang").value = "";
 
-      document.getElementById("btnSimpanProp").innerHTML = `<i class="bi bi-plus-lg"></i> Tambah Properti`;
+      document.getElementById("btnSimpanProp").innerHTML = `<i class="bi bi-plus-lg"></i> Tambah Perabot`;
       document.getElementById("btnBatalProp").classList.add("hidden");
       document.getElementById("galatProp").textContent = "";
     }
 
-    async function hapusPropertiAksi(id) {
+    async function hapusPerabotAksi(id) {
       const prop = bacaMeja().find(m => m.id === id);
       const nama = prop ? `${prop.jenis} #${prop.id} (${prop.gedung} - ${prop.ruang})` : id;
       if (!confirm(
-          `Hapus properti ${nama}?\n\nKode QR yang sudah ditempel untuk properti ini tidak akan bisa digunakan lagi.`
+          `Hapus perabot ${nama}?\n\nKode QR yang sudah ditempel untuk perabot ini tidak akan bisa digunakan lagi.`
           )) {
         return;
       }
 
       try {
         await hapusMeja(id);
-        if (idSedangDiedit === id) batalEditProperti();
-        tampilTabelProperti();
+        if (idSedangDiedit === id) batalEditPerabot();
+        tampilTabelPerabot();
       } catch (err) {
-        alert("Gagal menghapus properti: " + err.message);
+        alert("Gagal menghapus perabot: " + err.message);
       }
     }
 
@@ -1529,7 +1529,7 @@
         .activeElement.tagName === "SELECT");
       if (sessionStorage.getItem(KUNCI_ADMIN) === "ya" && !sedangKetik) {
         if (tabAktif === "laporan") tampilTabel();
-        else if (tabAktif === "properti") tampilTabelProperti();
+        else if (tabAktif === "perabot") tampilTabelPerabot();
       }
     });
 

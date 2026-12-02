@@ -291,7 +291,7 @@
       gap: 6px;
     }
 
-    .badge-properti-chip {
+    .badge-perabot-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -876,7 +876,7 @@
     const KUNCI_USER = "fixmydesk_mahasiswa";
     const urutanStatus = ["Dikirim", "Sedang Diproses", "Selesai Diperbaiki"];
 
-    // ====== KATALOG MASALAH PROPERTI KELAS ======
+    // ====== KATALOG MASALAH PERABOT KELAS ======
     const KATALOG_MASALAH = {
       meja: {
         id: "meja",
@@ -1281,9 +1281,9 @@
       <button type="button" class="sekunder" onclick="document.getElementById('inputScanFoto').click()"><i class="bi bi-image"></i> Pilih / Ambil Foto QR</button>
       <input type="file" id="inputScanFoto" accept="image/*" capture="environment" style="display:none" onchange="scanDariFoto(this)">
 
-      <label>Atau ketik ID perabot / properti manual</label>
+      <label>Atau ketik ID perabot manual</label>
       <input type="text" id="manual" placeholder="contoh: 112-AC" onkeydown="if(event.key==='Enter')pakaiManual()">
-      <button class="sekunder" onclick="pakaiManual()"><i class="bi bi-arrow-right-circle"></i> Gunakan ID Properti</button>
+      <button class="sekunder" onclick="pakaiManual()"><i class="bi bi-arrow-right-circle"></i> Gunakan ID Perabot</button>
       <p class="kecil" style="margin-top:12px;">Tes cepat: ${bacaMeja().map(m => `<a href="#/report?deskId=${m.id}" style="color:var(--teal);text-decoration:none;font-weight:600;">${m.id} <span style="font-size:11px;opacity:0.8;">(${m.jenis || "Meja"})</span></a>`).join(" · ")}</p>
     </div>
     ${laporanSaya.length > 0 ? `<div class="kartu"><h2><i class="bi bi-journal-text"></i> Laporan Saya (${laporanSaya.length})</h2>${riwayat}</div>` : ""}`);
@@ -1621,7 +1621,7 @@
       }
 
       if (cariMeja(id) === null) {
-        if (galat) galat.textContent = 'Properti / Perabot "' + id + '" tidak ditemukan.';
+        if (galat) galat.textContent = 'Perabot "' + id + '" tidak ditemukan.';
         return;
       }
 
@@ -1660,7 +1660,7 @@
 
       <div class="id-meja">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="badge-properti-chip badge-prop-${kategoriMasalahAktif}">
+          <span class="badge-perabot-chip badge-prop-${kategoriMasalahAktif}">
             <i class="bi ${dapatkanIkonJenis(meja.jenis)}"></i> ${meja.jenis || "Meja"}
           </span>
           <span style="font-size:16px;font-weight:800;color:var(--biru);">#${meja.id}</span>
@@ -1671,7 +1671,7 @@
       </div>
 
       <div style="margin-top:16px;">
-        <label><i class="bi bi-grid-fill"></i> Pilih Kategori Properti</label>
+        <label><i class="bi bi-grid-fill"></i> Pilih Kategori Perabot</label>
         <div class="kategori-tabs" id="kategoriTabs">
           ${renderTabKategori(kategoriMasalahAktif)}
         </div>
@@ -1702,7 +1702,7 @@
       <div class="galat" id="galat"></div>
 
       <button class="utama" onclick="kirimLaporan('${meja.id}')"><i class="bi bi-send-fill"></i> Kirim Laporan</button>
-      <button class="sekunder" onclick="location.hash='#/report'"><i class="bi bi-qr-code-scan"></i> Scan / Pilih Properti Lain</button>
+      <button class="sekunder" onclick="location.hash='#/report'"><i class="bi bi-qr-code-scan"></i> Scan / Pilih Perabot Lain</button>
     </div>`);
     }
 
@@ -1820,7 +1820,7 @@
         const textarea = document.getElementById("detail");
         if (textarea) {
           textarea.focus();
-          textarea.placeholder = "Jelaskan kerusakan spesifik yang terjadi pada properti ini...";
+          textarea.placeholder = "Jelaskan kerusakan spesifik yang terjadi pada perabot ini...";
         }
       }
     }
